@@ -10,5 +10,15 @@ resource "azurerm_management_group_policy_exemption" "management_group_policy_ex
   expires_on                      = each.value.expires_on
   metadata                        = each.value.metadata
   policy_definition_reference_ids = each.value.policy_definition_reference_ids
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
